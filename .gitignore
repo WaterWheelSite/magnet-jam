@@ -1,0 +1,59 @@
+# Unity generated folders (future Unity project)
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+[Aa]ddressableAssets/StreamingAssets/aa/ # regenerate via Addressables build, do not commit build output
+
+# Unity / IDE generated files
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.vs/
+.idea/
+.vscode/
+sysinfo.txt
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local build/test outputs
+ArtSource/Exports/
+artifacts/
+test-runs/
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Local secrets and environment
+.env
+*.local
+secrets/

@@ -1,0 +1,314 @@
+{
+  "schema": "magnet-level/1",
+  "id": "LVL-04-06",
+  "chapter": "CH-04",
+  "index": 6,
+  "titleKey": "level.lvl_04_06.title",
+  "title": "The Last Polarity",
+  "tier": "Expert",
+  "type": "Story",
+  "estimatedMinutes": 8,
+  "parActions": 9,
+  "startPolarity": "azure",
+  "bounds": { "xMin": -8.0, "xMax": 20.0, "yMin": -6.0, "yMax": 10.0 },
+  "killY": -6.0,
+  "relax": false,
+  "geometry": [
+    { "id": "GEO-01", "kind": "solid", "x": -8.0, "y": -1.0, "w": 28.0, "h": 1.0 },
+    { "id": "GEO-02", "kind": "solid", "x": 10.3, "y": 1.8, "w": 1.4, "h": 0.4 }
+  ],
+  "polarityGates": [
+    { "id": "GATE-A", "x": 2.9, "y": 0.0, "w": 0.2, "h": 2.4, "passes": "crimson" },
+    { "id": "GATE-B", "x": 6.9, "y": 0.0, "w": 0.2, "h": 2.4, "passes": "azure" },
+    { "id": "GATE-C", "x": 8.9, "y": 0.0, "w": 0.2, "h": 2.4, "passes": "crimson" }
+  ],
+  "zones": [],
+  "anchors": [],
+  "bodies": [
+    {
+      "id": "BODY-01",
+      "mode": "TetherBody",
+      "polarity": "crimson",
+      "x": 0.0,
+      "y": 0.5,
+      "mass": 2.0,
+      "gravityScale": 1.0,
+      "tags": ["engine-core"],
+      "socket": "SOCK-01"
+    },
+    {
+      "id": "BODY-02",
+      "mode": "TetherBody",
+      "polarity": "azure",
+      "x": 4.0,
+      "y": 0.5,
+      "mass": 2.0,
+      "gravityScale": 1.0,
+      "tags": ["engine-core"],
+      "socket": "SOCK-02"
+    },
+    {
+      "id": "BODY-03",
+      "mode": "TetherBody",
+      "polarity": "crimson",
+      "x": 8.0,
+      "y": 0.5,
+      "mass": 2.0,
+      "gravityScale": 1.0,
+      "tags": ["engine-core"],
+      "socket": "SOCK-03"
+    }
+  ],
+  "chains": [
+    {
+      "id": "CHN-01",
+      "mode": "TrackChain",
+      "totalMass": 8.0,
+      "charged": true,
+      "s": 0.0,
+      "sRange": [0.0, 2.0],
+      "speedCap": 4.0,
+      "path": [
+        { "x": 0.0, "y": 1.2 },
+        { "x": 6.0, "y": 1.2 }
+      ],
+      "nodes": [
+        { "id": "BODY-00", "offset": 0.6, "polarity": "crimson", "relay": true }
+      ],
+      "relays": ["BODY-00"],
+      "requiresCircuit": [],
+      "socket": { "goalId": "GOAL-00", "s": 2.0, "node": "BODY-00" }
+    }
+  ],
+  "souls": [],
+  "goals": [
+    {
+      "id": "GOAL-00",
+      "kind": "BridgeSocket",
+      "required": true,
+      "linkedEntityIds": ["CHN-01"],
+      "x": 2.6,
+      "y": 1.2,
+      "latches": true
+    },
+    {
+      "id": "SOCK-01",
+      "kind": "Dock",
+      "required": true,
+      "linkedEntityIds": ["BODY-01"],
+      "x": 2.0,
+      "y": 0.5,
+      "accepts": "crimson",
+      "latches": true
+    },
+    {
+      "id": "SOCK-02",
+      "kind": "Dock",
+      "required": true,
+      "linkedEntityIds": ["BODY-02"],
+      "x": 6.0,
+      "y": 0.5,
+      "accepts": "azure",
+      "latches": true
+    },
+    {
+      "id": "SOCK-03",
+      "kind": "Dock",
+      "required": true,
+      "linkedEntityIds": ["BODY-03"],
+      "x": 10.0,
+      "y": 0.5,
+      "accepts": "crimson",
+      "latches": true
+    },
+    {
+      "id": "ENGINE-ALIGNED",
+      "kind": "EngineAligned",
+      "required": true,
+      "linkedEntityIds": ["GOAL-00", "SOCK-01", "SOCK-02", "SOCK-03"],
+      "dependsOn": ["GOAL-00", "SOCK-01", "SOCK-02", "SOCK-03"],
+      "x": 9.0,
+      "y": 4.0
+    },
+    {
+      "id": "CHOICE-DAIS",
+      "kind": "FinalChoice",
+      "required": true,
+      "linkedEntityIds": ["DAIS-01"],
+      "dependsOn": ["ENGINE-ALIGNED"],
+      "x": 13.0,
+      "y": 0.0
+    },
+    {
+      "id": "GATE-01",
+      "kind": "Gate",
+      "required": true,
+      "linkedEntityIds": [],
+      "dependsOn": ["CHOICE-DAIS"],
+      "x": 15.0,
+      "y": 1.0,
+      "opensWhenAllRequired": true
+    }
+  ],
+  "objects": [
+    { "id": "DAIS-01", "kind": "ChoiceDais", "x": 13.0, "y": 0.0 }
+  ],
+  "echo": { "id": "ECHO-24", "x": 11.0, "y": 3.0, "optional": true },
+  "checkpoints": [
+    { "id": "CP-04-06-A", "x": -4.0, "y": 0.0 },
+    { "id": "CP-04-06-B", "x": 7.5, "y": 0.0 }
+  ],
+  "hintSolution": [
+    {
+      "step": 1,
+      "textKey": "hint.lvl_04_06.1",
+      "action": "MOVE",
+      "target": null,
+      "requires": [],
+      "effects": ["position:2.6,0.0"],
+      "counted": false
+    },
+    {
+      "step": 2,
+      "textKey": "hint.lvl_04_06.2",
+      "action": "GRIP_CHAIN",
+      "target": "BODY-00",
+      "requires": [1],
+      "effects": ["lock:CHN-01:GOAL-00"],
+      "counted": true
+    },
+    {
+      "step": 3,
+      "textKey": "hint.lvl_04_06.3",
+      "action": "SWITCH",
+      "target": null,
+      "requires": [2],
+      "effects": ["polarity:crimson", "unlock:GATE-A"],
+      "counted": true
+    },
+    {
+      "step": 4,
+      "textKey": "hint.lvl_04_06.4",
+      "action": "MOVE",
+      "target": null,
+      "requires": [3],
+      "effects": ["position:3.6,0.0"],
+      "counted": false
+    },
+    {
+      "step": 5,
+      "textKey": "hint.lvl_04_06.5",
+      "action": "SWITCH",
+      "target": null,
+      "requires": [4],
+      "effects": ["polarity:azure"],
+      "counted": true
+    },
+    {
+      "step": 6,
+      "textKey": "hint.lvl_04_06.6",
+      "action": "GRIP",
+      "target": "BODY-01",
+      "requires": [5],
+      "effects": ["dock:BODY-01:SOCK-01"],
+      "counted": true
+    },
+    {
+      "step": 7,
+      "textKey": "hint.lvl_04_06.7",
+      "action": "MOVE",
+      "target": null,
+      "requires": [6],
+      "effects": ["position:3.4,0.0"],
+      "counted": false
+    },
+    {
+      "step": 8,
+      "textKey": "hint.lvl_04_06.8",
+      "action": "GRIP",
+      "target": "BODY-02",
+      "requires": [7],
+      "effects": ["dock:BODY-02:SOCK-02"],
+      "counted": true
+    },
+    {
+      "step": 9,
+      "textKey": "hint.lvl_04_06.9",
+      "action": "MOVE",
+      "target": "GATE-B",
+      "requires": [8],
+      "effects": ["position:8.4,0.0"],
+      "counted": false
+    },
+    {
+      "step": 10,
+      "textKey": "hint.lvl_04_06.10",
+      "action": "SWITCH",
+      "target": null,
+      "requires": [9],
+      "effects": ["polarity:crimson", "unlock:GATE-C"],
+      "counted": true
+    },
+    {
+      "step": 11,
+      "textKey": "hint.lvl_04_06.11",
+      "action": "MOVE",
+      "target": "GATE-C",
+      "requires": [10],
+      "effects": ["position:11.4,0.0"],
+      "counted": false
+    },
+    {
+      "step": 12,
+      "textKey": "hint.lvl_04_06.12",
+      "action": "SWITCH",
+      "target": null,
+      "requires": [11],
+      "effects": ["polarity:azure"],
+      "counted": true
+    },
+    {
+      "step": 13,
+      "textKey": "hint.lvl_04_06.13",
+      "action": "GRIP",
+      "target": "BODY-03",
+      "requires": [12],
+      "effects": ["dock:BODY-03:SOCK-03"],
+      "counted": true
+    },
+    {
+      "step": 14,
+      "textKey": "hint.lvl_04_06.14",
+      "action": "MOVE",
+      "target": "CHOICE-DAIS",
+      "requires": [13],
+      "effects": ["activate:CHOICE-DAIS"],
+      "counted": false
+    },
+    {
+      "step": 15,
+      "textKey": "hint.lvl_04_06.15",
+      "action": "CHOOSE_ENDING",
+      "target": "CHOICE-DAIS",
+      "requires": [14],
+      "effects": ["choose:CHOICE-DAIS"],
+      "counted": false
+    },
+    {
+      "step": 16,
+      "textKey": "hint.lvl_04_06.16",
+      "action": "ENTER_GATE",
+      "target": "GATE-01",
+      "requires": [15],
+      "effects": ["enter:GATE-01"],
+      "counted": false
+    }
+  ],
+  "storyBefore": "STB-030",
+  "storyMid": "STB-031",
+  "storyAfter": "STB-032",
+  "music": "MUS-006",
+  "choiceMusic": "MUS-008",
+  "endingMusic": { "pull": "MUS-010", "repel": "MUS-010", "balanced": "MUS-009" },
+  "optionalEchoCount": 1
+}

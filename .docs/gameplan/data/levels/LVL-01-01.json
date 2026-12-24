@@ -1,0 +1,99 @@
+{
+  "schema": "magnet-level/1",
+  "id": "LVL-01-01",
+  "chapter": "CH-01",
+  "index": 1,
+  "titleKey": "level.lvl_01_01.title",
+  "title": "First Spark",
+  "tier": "Tutorial",
+  "type": "Tutorial",
+  "estimatedMinutes": 3,
+  "parActions": 2,
+  "startPolarity": "azure",
+  "bounds": { "xMin": -8.0, "xMax": 13.0, "yMin": -6.0, "yMax": 8.0 },
+  "killY": -5.0,
+  "relax": false,
+  "geometry": [
+    { "id": "GEO-01", "kind": "solid", "x": -8.0, "y": -1.0, "w": 21.0, "h": 1.0 },
+    { "id": "GEO-02", "kind": "solid", "x": 6.4, "y": 1.8, "w": 1.8, "h": 0.4 }
+  ],
+  "polarityGates": [],
+  "zones": [],
+  "anchors": [],
+  "bodies": [
+    {
+      "id": "BODY-01",
+      "mode": "TetherBody",
+      "polarity": "crimson",
+      "x": 2.0,
+      "y": 0.5,
+      "mass": 2.0,
+      "gravityScale": 1.0,
+      "tags": ["crate"],
+      "socket": "SOCK-01"
+    }
+  ],
+  "chains": [],
+  "souls": [],
+  "goals": [
+    {
+      "id": "SOCK-01",
+      "kind": "Dock",
+      "required": true,
+      "linkedEntityIds": ["BODY-01"],
+      "x": 5.0,
+      "y": 0.5,
+      "accepts": "crimson",
+      "latches": true
+    },
+    {
+      "id": "GATE-01",
+      "kind": "Gate",
+      "required": true,
+      "linkedEntityIds": [],
+      "x": 10.5,
+      "y": 1.0,
+      "opensWhenAllRequired": true
+    }
+  ],
+  "echo": { "id": "ECHO-01", "x": 7.3, "y": 3.0, "optional": true },
+  "checkpoints": [
+    { "id": "CP-01-01-A", "x": -3.0, "y": 0.0 }
+  ],
+  "hintSolution": [
+    {
+      "step": 1,
+      "textKey": "hint.lvl_01_01.1",
+      "action": "MOVE",
+      "target": null,
+      "requires": [],
+      "effects": ["position:6.2,0.0"],
+      "counted": false
+    },
+    {
+      "step": 2,
+      "textKey": "hint.lvl_01_01.2",
+      "action": "GRIP",
+      "target": "BODY-01",
+      "requires": [1],
+      "effects": ["dock:BODY-01:SOCK-01"],
+      "counted": true
+    },
+    {
+      "step": 3,
+      "textKey": "hint.lvl_01_01.3",
+      "action": "ENTER_GATE",
+      "target": "GATE-01",
+      "requires": [2],
+      "effects": ["enter:GATE-01"],
+      "counted": false
+    }
+  ],
+  "storyBefore": "STB-001",
+  "storyMid": null,
+  "storyAfter": "STB-002",
+  "music": "MUS-003",
+  "choiceMusic": null,
+  "endingMusic": null,
+  "optionalEchoCount": 1
+}
